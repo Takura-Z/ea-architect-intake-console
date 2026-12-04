@@ -33,3 +33,4 @@ use the editor.
 - Keep order state and file objects in the order form, with validation and multipart serialization in a browser-safe helper; this makes limits independently testable without storing customer data.
 - Use the existing TanStack root for the preview and the separate static Vite entry for Cloudflare Pages; the static export needs no server and emits no inline bootstrap scripts under the required CSP.
 - Load Turnstile only while the review step is mounted; invalidate its token after an attempt and guard submissions synchronously to prevent duplicate requests.
+- Handle submissions in the TanStack server route using only `cloudflare:workers` bindings; this keeps deployment on Cloudflare Workers without Lovable-managed backend services.
