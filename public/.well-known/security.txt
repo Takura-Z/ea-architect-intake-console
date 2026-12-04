@@ -1,0 +1,4 @@
+# Placeholder: replace with your monitored security contact before deployment.
+Contact: mailto:security@example.invalid
+Expires: 2027-12-04T00:00:00Z
+Preferred-Languages: en

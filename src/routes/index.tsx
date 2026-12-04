@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { ArrowDown, ArrowRight, Braces, ChevronRight, ClipboardList, Code2, Cpu, FileCode2, MessageSquareText, Plus, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { OrderForm } from '@/components/order-form';
+import { TerminalChart } from '@/components/terminal-chart';
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({ meta: [
+    { title: 'EA ARCHITECT | Strategy to Bot — Custom MT5 Expert Advisors' },
+    { name: 'description', content: 'Turn your trading strategy into a working MetaTrader 5 Expert Advisor. Submit your rules for a personal review and development quote.' },
+    { property: 'og:title', content: 'EA ARCHITECT | Strategy to Bot' },
+    { property: 'og:description', content: 'Your trading rules. Precision-built automation. Submit your strategy for a custom MT5 Expert Advisor.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+export function Index() {
+  return <>
+    <header className="site-header"><div className="page-width h-full flex items-center justify-between gap-4"><a href="#" className="flex items-center gap-3" aria-label="EA Architect home"><span className="logo-mark"><Braces size={22} /></span><span className="font-bold text-sm">EA<span className="text-primary">_</span>ARCHITECT<span className="block text-[8px] text-muted-foreground font-normal mt-1">EXPERT ADVISOR DEVELOPMENT</span></span></a><nav className="hidden md:flex gap-8 text-[11px] text-muted-foreground" aria-label="Main navigation"><a className="hover:text-primary" href="#process">How it works</a><a className="hover:text-primary" href="#order">Build your EA</a><a className="hover:text-primary" href="#faq">FAQ</a></nav><Button variant="outline" size="sm" asChild><a href="#order">Start a project<ArrowRight /></a></Button></div></header>
+    <main><section className="hero"><TerminalChart /><div className="page-width hero-content"><p className="eyebrow flex items-center gap-2"><span className="status-dot" />STRATEGY TO BOT</p><h1>EA <span>ARCHITECT</span><i className="cursor" aria-hidden="true" /></h1><p className="hero-description">Turn your trading strategy into a working<br className="hidden sm:block" /> MetaTrader 5 Expert Advisor.</p><div className="mt-7 flex flex-wrap items-center gap-6"><Button variant="terminal" className="h-12 px-6 text-xs" asChild><a href="#order">Submit Your Strategy<ArrowRight /></a></Button><span className="text-[10px] text-muted-foreground flex items-center gap-2"><ShieldCheck size={14} className="text-primary" />YOUR RULES. YOUR BOT.</span></div><div className="hero-bottom"><span className="flex gap-6"><span><span className="text-primary">[</span> MT5 NATIVE <span className="text-primary">]</span></span><span><span className="text-primary">[</span> MT4 ON REQUEST <span className="text-primary">]</span></span></span><span className="flex items-center gap-2"><span className="status-dot" />SYSTEM ONLINE <span className="text-primary ml-4">v.2026</span></span></div></div></section>
+      <section className="page-width section" id="process"><div className="flex items-end justify-between mb-7 gap-4"><div><p className="eyebrow mb-3">01 / THE PROCESS</p><h2 className="section-heading">From rules to execution.</h2></div><span className="hidden sm:flex text-[10px] text-muted-foreground items-center gap-2">THREE STEPS. ONE EXPERT ADVISOR.<ArrowDown size={13} /></span></div><div className="grid md:grid-cols-3 gap-4">{[{ icon: ClipboardList, number: '01', title: '1. Send your rules', body: 'Share your entry logic, exit conditions and risk parameters. Every detail matters.' }, { icon: MessageSquareText, number: '02', title: '2. I review and send you a quote', body: 'I review your strategy and get in touch with a clear quote and next steps.' }, { icon: FileCode2, number: '03', title: '3. I build and deliver your EA', body: 'Your rules become a purpose-built Expert Advisor, ready for MetaTrader.' }].map(item => <article className="process-card" key={item.number}><item.icon className="text-primary" size={24} strokeWidth={1.4} /><span className="process-number">/{item.number}</span><h3>{item.title}</h3><p>{item.body}</p></article>)}</div></section>
+      <section className="page-width pb-16" id="order"><div className="mb-7"><p className="eyebrow mb-3">02 / PROJECT INTAKE</p><div className="flex flex-wrap justify-between items-end gap-4"><h2 className="section-heading">Let's architect your edge.</h2><p className="text-xs text-muted-foreground">A precise bot starts with a precise strategy.</p></div></div><OrderForm /><p className="flex items-start justify-center gap-2 mt-5 text-[10px] text-muted-foreground text-center leading-relaxed"><LockIcon />Your strategy details are only used to prepare your quote and are never shared or sold.</p></section>
+      <section className="border-t border-border" id="faq"><div className="page-width section grid md:grid-cols-[1fr_1.6fr] gap-8 md:gap-20"><div><p className="eyebrow mb-3">03 / GOOD TO KNOW</p><h2 className="section-heading">Before you build.</h2><p className="text-xs text-muted-foreground mt-4 leading-loose">A few answers before we get started.</p><Code2 size={30} className="text-primary mt-8" strokeWidth={1} /></div><div>{[{ q: 'Which trading platforms do you support?', a: 'MetaTrader 5 (MT5) is the primary development platform. MetaTrader 4 (MT4) development is available on request.' }, { q: 'How much does a custom EA cost?', a: 'Every strategy is different. After reviewing your rules and requirements, I’ll send you a personalized quote before development begins.' }, { q: 'Do I need programming knowledge?', a: 'No. You provide your trading rules in your own words, and I translate them into an Expert Advisor.' }, { q: 'Does an Expert Advisor guarantee profits?', a: 'No. An EA automates your strategy; it does not guarantee returns. Test thoroughly and understand the risks before trading with real capital.' }].map(item => <details className="faq-item" key={item.q}><summary>{item.q}<Plus size={16} className="text-primary shrink-0" /></summary><p>{item.a}</p></details>)}</div></div></section>
+    </main><footer className="site-footer"><div className="page-width flex flex-wrap justify-between gap-5"><span className="flex items-center gap-2"><Cpu size={14} className="text-primary" />MT5 EA Architect System © 2026</span><span className="flex items-center gap-2">BUILT FOR PRECISION.<ChevronRight size={12} className="text-primary" /></span></div></footer>
+  </>;
 }
+function LockIcon() { return <ShieldCheck size={12} className="shrink-0 mt-0.5" />; }
