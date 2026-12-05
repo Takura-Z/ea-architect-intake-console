@@ -10,7 +10,12 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
-  vite: { build: { sourcemap: false } },
+    vite: {
+    build: {
+      sourcemap: false,
+      rolldownOptions: { external: ["cloudflare:workers"] },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
