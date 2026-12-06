@@ -182,12 +182,16 @@ export async function handleSubmission(
     const assets = clean(form.get("assets"), 50);
     const riskNotes = clean(form.get("riskNotes"), 300);
     const contact = clean(form.get("contact"), 100);
+    const whatsapp = clean(form.get("whatsapp"), 25);
     const capital = Number(form.get("capital"));
     const slPct = Number(form.get("slPct"));
     const tpPct = Number(form.get("tpPct"));
 
-    if (!botName || !platform || !entry || !exit || !assets || !contact) {
+    if (!botName || !platform || !entry || !exit || !assets || !contact || !whatsapp) {
       return json({ ok: false, error: "Missing fields" }, 400);
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact) || !/^\+?[0-9 ()-]{7,20}$/.test(whatsapp)) {
+      return json({ ok: false, error: "Invalid contact details" }, 400);
     }
     if (
       !Number.isFinite(capital) ||
@@ -246,7 +250,8 @@ export async function handleSubmission(
       `🏛️ NEW EA ORDER\n\n` +
         `🤖 Bot: ${botName}\n` +
         `🖥️ Platform: ${platform}\n` +
-        `👤 Client: ${contact}\n` +
+        `📧 Email: ${contact}\n` +
+        `💬 WhatsApp: ${whatsapp}\n` +
         `🏦 Capital: $${capital}\n` +
         `🛠️ Assets: ${assets}\n` +
         `📏 Risk: SL ${slPct}% | TP ${tpPct}%\n` +
