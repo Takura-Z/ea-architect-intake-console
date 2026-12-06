@@ -1,15 +1,15 @@
 export type Order = {
   botName: string; platform: string; backgroundChoice: string; experience: string; coding: string; referral: string;
-  entry: string; exit: string; assets: string; capital: string; slPct: string; tpPct: string; riskNotes: string; contact: string; website: string;
+  entry: string; exit: string; assets: string; capital: string; slPct: string; tpPct: string; riskNotes: string; contact: string; whatsapp: string; website: string;
 };
 export type Uploads = { backgroundImage: File[]; entryImages: File[]; exitImages: File[] };
-export const initialOrder: Order = { botName: '', platform: 'MT5', backgroundChoice: 'Default simple terminal', experience: 'Beginner', coding: 'None', referral: 'Social Media', entry: '', exit: '', assets: '', capital: '1000', slPct: '1.0', tpPct: '2.0', riskNotes: '', contact: '', website: '' };
+export const initialOrder: Order = { botName: '', platform: 'MT5', backgroundChoice: 'Default simple terminal', experience: 'Beginner', coding: 'None', referral: 'Social Media', entry: '', exit: '', assets: '', capital: '1000', slPct: '1.0', tpPct: '2.0', riskNotes: '', contact: '', whatsapp: '', website: '' };
 export const emptyUploads = (): Uploads => ({ backgroundImage: [], entryImages: [], exitImages: [] });
 export const clean = (value: string) => value.replace(/[\u0000-\u001F\u007F-\u009F]/g, '').trim();
-export const limits = { botName: 60, entry: 1500, exit: 1000, assets: 50, riskNotes: 300, contact: 100, website: 100 };
+export const limits = { botName: 60, entry: 1500, exit: 1000, assets: 50, riskNotes: 300, contact: 100, whatsapp: 25, website: 100 };
 export function validateOrder(order: Order, step: number): Partial<Record<keyof Order, string>> {
   const errors: Partial<Record<keyof Order, string>> = {};
-  const fields: (keyof typeof limits)[] = step === 1 ? ['botName'] : step === 2 ? ['entry', 'exit', 'assets'] : step === 3 ? ['riskNotes'] : ['contact', 'website'];
+  const fields: (keyof typeof limits)[] = step === 1 ? ['botName'] : step === 2 ? ['entry', 'exit', 'assets'] : step === 3 ? ['riskNotes'] : ['contact', 'whatsapp', 'website'];
   for (const key of fields) {
     const value = clean(order[key]);
     if (key !== 'riskNotes' && key !== 'website' && !value) errors[key] = 'Please complete this field.';
@@ -24,6 +24,10 @@ export function validateOrder(order: Order, step: number): Partial<Record<keyof 
       const number = Number(order[key]);
       if (!clean(order[key]) || !Number.isFinite(number) || number < min || number > max) errors[key] = `Enter a number from ${min.toLocaleString()} to ${max.toLocaleString()}.`;
     }
+  }
+    if (step === 4) {
+    if (!errors.contact && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean(order.contact))) errors.contact = 'Enter a valid email address.';
+    if (!errors.whatsapp && !/^\+?[0-9 ()-]{7,20}$/.test(clean(order.whatsapp))) errors.whatsapp = 'Enter a number with country code, e.g. +27 82 123 4567.';
   }
   return errors;
 }
