@@ -58,9 +58,3 @@ npm install
 npm run dev
 ```
 
-Production needs these Cloudflare secrets: `TURNSTILE_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and the build variable `VITE_TURNSTILE_SITE_KEY` (a public key).
-
-## Roadmap
-
-- Quote and deposit workflow
-- Custom domain
