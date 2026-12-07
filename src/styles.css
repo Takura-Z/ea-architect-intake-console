@@ -85,7 +85,7 @@
   --secondary: oklch(0.262 0.015 258);
   --secondary-foreground: var(--foreground);
   --muted: var(--card);
-  --muted-foreground: oklch(0.646 0.014 254);
+  --muted-foreground: #B8C2D0;
   --accent: oklch(0.28 0.047 164);
   --accent-foreground: var(--primary);
   --destructive: oklch(0.577 0.245 27.325);
