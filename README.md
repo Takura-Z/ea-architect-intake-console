@@ -1,24 +1,66 @@
-# Ea Architect Intake Console
+# EA Architect
 
-Implement exactly the screenshot and nothing else
+A secure order-intake web app for a freelance MetaTrader 5 / MT4 Expert Advisor development service. Clients describe their trading strategy, upload chart screenshots, and submit an order. The developer receives it, neatly formatted, in Telegram within seconds.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live demo:** https://ea-architect-intake-console.ea-architect.workers.dev/
 
-## Build with Lovable
+## Why I built it
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2ea32ca9-4a94-44af-9643-dffd1bf90da3).
+I needed a free, always-on way for clients to send trading rules and screenshots without chasing details across chat apps. This replaced an earlier Streamlit prototype that went to sleep when idle.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Features
 
-## Development
+- Four-step intake form: bot setup, strategy logic, risk and capital, review and submit
+- Image uploads (entry and exit screenshots, optional EA background)
+- Orders delivered to a private Telegram chat as text plus images
+- Dark terminal-style UI, responsive on desktop and mobile
+- Runs 24/7 on a free hosting tier
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Tech stack
+
+- TanStack Start, React, TypeScript, Tailwind CSS, Vite
+- Cloudflare Workers (hosting and the `/api/submit` server route)
+- Cloudflare Turnstile (bot protection)
+- Telegram Bot API (order delivery)
+- Vitest and Testing Library for tests
+
+## How it works
+
+```
+Browser form  ->  /api/submit (Cloudflare Worker)  ->  Telegram Bot API  ->  Developer
+                     |
+                     +-- verifies Turnstile token, validates every field and file
+```
+
+## Security measures
+
+- Server-side validation of every field (lengths, ranges, allowed values); client-side checks are for usability only
+- Cloudflare Turnstile verified on the server, plus a honeypot field
+- Same-origin check on the API endpoint
+- Uploads accepted only as PNG, JPEG or WebP, identified by file signature rather than file name, with per-file and total size limits
+- Telegram messages sent as plain text, so user input cannot inject markup
+- No secrets in the repository: the bot token, chat ID and Turnstile secret are encrypted Cloudflare environment secrets
+- Generic error responses; user data is never logged
+
+## Project structure
+
+```
+src/components/order-form.tsx   multi-step form UI
+src/lib/order.ts                form model, validation, payload builder
+src/lib/submit.ts               server-side validation and Telegram delivery
+src/routes/api/submit.ts        API route
+```
+
+## Run locally
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Production needs these Cloudflare secrets: `TURNSTILE_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and the build variable `VITE_TURNSTILE_SITE_KEY` (a public key).
+
+## Roadmap
+
+- Quote and deposit workflow
+- Custom domain
