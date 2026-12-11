@@ -11,7 +11,7 @@ I needed a free, always-on way for clients to send trading rules and screenshots
 ## Features
 
 - Four-step intake form: bot setup, strategy logic, risk and capital, review and submit
-- Image uploads (entry and exit screenshots, optional EA background)
+- Image uploads (entry and exit screenshots)
 - Orders delivered to a private Telegram chat as text plus images
 - Dark terminal-style UI, responsive on desktop and mobile
 - Runs 24/7 on a free hosting tier
